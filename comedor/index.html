@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página web de muestra · Comedor Doña Rosa</title>
+<meta name="claude:search" content="Página web de muestra para un comedor guatemalteco ficticio: portada con el nombre del negocio y botones para ver el menú y escribir por WhatsApp, platillos destacados ilustrados, horario de atención y ubicación con un mapa ilustrado. Ejemplo de sitio web para restaurante o negocio local.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e6,#1d1410);--card:light-dark(#ffffff,#2a1d17);--ink:light-dark(#2b1a12,#f6e9da);--mute:light-dark(#7a5c4a,#c9ad97);--red:#b8322a;--leaf:light-dark(#2f6b3a,#7fc08a);--line:light-dark(#ecdcc6,#3d2b22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--red);color:#fff7ec}
+.top nav{display:flex;align-items:center;gap:14px;padding:14px 0}
+.top nav b{font-family:Fraunces,Georgia,serif;font-size:20px;flex:1}
+.top nav a{color:#ffe3cc;text-decoration:none;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;padding:34px 0 52px}
+.hero h1{font-size:clamp(40px,7vw,64px)}
+.hero p{font-size:18px;color:#ffe3cc;margin:14px 0 22px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.b1{background:#fff7ec;color:var(--red)}
+.b2{background:#1f9d55;color:#fff}
+.tag{display:inline-block;margin-bottom:14px;padding:4px 12px;border-radius:999px;background:#fff7ec;color:var(--red);font-size:13px;font-weight:600}
+.art svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.art{max-width:320px;margin:0 auto}.top nav a.hide{display:none}}
+</style>
+<header class="top">
+<div class="wrap">
+<nav aria-label="Principal"><b>Comedor Doña Rosa</b><a class="hide" href="#comida">Comida</a><a class="hide" href="#visitanos">Visítanos</a><a href="../menu/">Menú</a></nav>
+<div class="hero">
+<div>
+<span class="tag">Página web de muestra · negocio ficticio</span>
+<h1>Comida casera como la de la abuela</h1>
+<p>Desayunos y almuerzos preparados cada día con recetas guatemaltecas, en el centro de Jutiapa.</p>
+<div class="cta"><a class="btn b1" href="../menu/">Ver menú y pedir</a><a class="btn b2" href="https://wa.me/50241264595?text=Hola%2C%20vi%20la%20p%C3%A1gina%20web%20de%20muestra%20y%20quiero%20una%20para%20mi%20negocio">Escribir por WhatsApp</a></div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 320 300">
+<ellipse cx="160" cy="270" rx="130" ry="16" fill="#8e2620"/>
+<circle cx="160" cy="150" r="125" fill="#f6efe3"/><circle cx="160" cy="150" r="100" fill="#fffaf1"/>
+<ellipse cx="128" cy="118" rx="34" ry="28" fill="#fff8e7"/><circle cx="131" cy="118" r="13" fill="#f5b21d"/>
+<ellipse cx="200" cy="122" rx="36" ry="24" fill="#3b1f17"/>
+<path d="M112 190c14-28 70-28 84 0-18 10-66 10-84 0z" fill="#e9a23b"/>
+<ellipse cx="216" cy="186" rx="24" ry="15" fill="#fbf4e2"/>
+<rect x="18" y="60" width="16" height="150" rx="8" fill="#d9c3a3"/><rect x="286" y="60" width="16" height="150" rx="8" fill="#d9c3a3"/>
+<path d="M232 40c-8-14 8-20 0-34M252 44c-8-14 8-20 0-34" stroke="#ffe3cc" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>
+</div>
+</div>
+</div>
+</header>
+
+<style>
+#comida{padding:46px 0 20px}
+#comida h2{font-size:38px;margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 20px}
+.dishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.d{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.d svg{display:block;width:100%;height:auto}
+.d div{padding:14px 16px 16px}
+.d h3{font-size:22px}
+.d p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.d strong{display:block;margin-top:8px;color:var(--red);font-size:18px}
+@media(max-width:700px){.dishes{grid-template-columns:1fr}}
+</style>
+<section id="comida" class="wrap">
+<h2>Lo más pedido</h2>
+<p class="sub">Tres platillos que nunca faltan en nuestra mesa.</p>
+<div class="dishes" id="dishes"></div>
+<p style="margin-top:22px"><a class="btn" style="background:var(--red);color:#fff" href="../menu/">Ver el menú completo</a></p>
+</section>
+
+<style>
+#visitanos{padding:40px 0 50px}
+#visitanos h2{font-size:38px;margin-bottom:18px}
+.vis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.hrs{list-style:none;margin:0;padding:0}
+.hrs li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.hrs li:last-child{border-bottom:0}
+.hrs span{color:var(--mute)}
+.map{padding:0;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.map div{padding:14px 18px 18px}
+.map a{color:var(--red);font-weight:600}
+@media(max-width:700px){.vis{grid-template-columns:1fr}}
+</style>
+<section id="visitanos" class="wrap">
+<h2>Visítanos</h2>
+<div class="vis">
+<div class="box">
+<h3 style="font-size:22px;margin-bottom:8px">Horario</h3>
+<ul class="hrs">
+<li>Lunes a viernes <span>7:00 – 16:00</span></li>
+<li>Sábado <span>7:00 – 14:00</span></li>
+<li>Domingo <span>Cerrado</span></li>
+</ul>
+<p style="margin:14px 0 0;color:var(--mute);font-size:15px">Servicio a domicilio en el casco urbano.</p>
+</div>
+<div class="box map">
+<svg viewBox="0 0 400 200" role="img" aria-label="Mapa ilustrado con la ubicación del comedor junto al parque central">
+<rect width="400" height="200" fill="#efe4d0"/>
+<path d="M0 70h400M0 140h400M90 0v200M220 0v200M330 0v200" stroke="#fffaf1" stroke-width="14"/>
+<rect x="104" y="84" width="102" height="42" rx="6" fill="#9cc68a"/><text x="155" y="110" text-anchor="middle" font-size="12" fill="#2f6b3a" font-family="Sora,sans-serif">Parque central</text>
+<circle cx="250" cy="100" r="16" fill="#b8322a"/><circle cx="250" cy="100" r="6" fill="#fff"/><path d="M250 116l-8 14h16z" fill="#b8322a"/>
+</svg>
+<div><b>Barrio El Centro, Jutiapa</b><br><span style="color:var(--mute);font-size:15px">A una cuadra del parque central (dirección de ejemplo).</span><br><a href="https://www.google.com/maps/search/?api=1&query=Parque+Central+Jutiapa">Abrir en Google Maps</a></div>
+</div>
+</div>
+</section>
+
+<style>
+footer{background:var(--card);border-top:1px solid var(--line);padding:24px 0 34px;text-align:center}
+footer p{margin:12px 0 0;color:var(--mute);font-size:14px}
+footer strong{color:var(--ink)}
+</style>
+<footer><div class="wrap">
+<a class="btn" style="background:#1f9d55;color:#fff" href="https://wa.me/50241264595?text=Hola%2C%20vi%20la%20p%C3%A1gina%20web%20de%20muestra%20y%20quiero%20una%20para%20mi%20negocio">Quiero una página así para mi negocio</a>
+<p>WhatsApp 4126-4595</p>
+<p>Página de ejemplo creada por <strong>RokkuStudio</strong> · Páginas web y sistemas · Jutiapa</p>
+</div></footer>
+
+<script>
+{
+const P={egg:'<ellipse rx="11" ry="9" fill="#fff8e7"/><circle cx="1" r="4.5" fill="#f5b21d"/>',bean:'<ellipse rx="12" ry="8" fill="#3b1f17"/>',plat:'<path d="M-13 3c4-9 22-9 26 0-6 3-20 3-26 0z" fill="#e9a23b"/>',cream:'<ellipse rx="8" ry="5" fill="#fbf4e2"/>',sauce:'<ellipse rx="19" ry="14" fill="#c0392b"/>',chick:'<ellipse rx="12" ry="9" fill="#c98b3e"/>',rice:'<ellipse rx="11" ry="8" fill="#f4efe2"/>',veg:'<circle r="4" fill="#e67e22"/>',broth:'<circle r="19" fill="#c98a3c"/>',beef:'<ellipse rx="12" ry="8" fill="#7a3d22"/>',lime:'<circle r="5" fill="#9bcf53"/>'};
+const plate=(bg,parts)=>`<svg viewBox="-60 -40 120 80" aria-hidden="true"><rect x="-60" y="-40" width="120" height="80" fill="${bg}"/><circle r="31" fill="#f6efe3"/><circle r="25" fill="#fffaf1"/>${parts.map(([k,x,y])=>`<g transform="translate(${x} ${y})">${P[k]}</g>`).join("")}</svg>`;
+const d=[
+ ["Desayuno típico","Huevos, frijoles, plátanos, crema y tortillas.","Q30",plate("#f3e3c4",[["egg",-8,-8],["bean",10,-6],["plat",-2,12],["cream",14,10]])],
+ ["Pepián de pollo","Nuestro especial, con arroz y güisquil.","Q45",plate("#f2d4cc",[["sauce",-4,2],["chick",-4,0],["rice",14,-10],["veg",14,10]])],
+ ["Caldo de res","Con verduras, arroz y limón.","Q38",plate("#f3e3c4",[["broth",0,0],["beef",-4,-2],["veg",8,6],["veg",-8,8],["lime",12,-10]])]];
+document.getElementById("dishes").innerHTML=d.map(([n,t,p,s])=>`<article class="d">${s}<div><h3>${n}</h3><p>${t}</p><strong>${p}</strong></div></article>`).join("");
+}
+</script>
+</body>
+</html>
