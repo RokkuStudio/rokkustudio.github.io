@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menú de muestra · Comedor Doña Rosa</title>
+<meta name="claude:search" content="Menú digital de muestra para un comedor guatemalteco ficticio, pensado para abrirse desde un código QR en el celular. Cada platillo tiene ilustración, precio y botones para agregarlo a un pedido; una barra muestra el total y permite revisar y enviar el pedido de forma simulada. Ejemplo de carta digital, menú QR o tienda de pedidos para restaurantes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e6,#1d1410);--card:light-dark(#ffffff,#2a1d17);--ink:light-dark(#2b1a12,#f6e9da);--mute:light-dark(#7a5c4a,#c9ad97);--red:#b8322a;--leaf:light-dark(#2f6b3a,#7fc08a);--line:light-dark(#ecdcc6,#3d2b22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff7ec;padding:30px 0 26px;position:relative;overflow:hidden}
+header .wrap{display:flex;align-items:center;gap:16px}
+header h1{font-size:40px}
+header p{margin:8px 0 0;color:#ffe3cc}
+.logo{flex:none;width:92px;height:92px;border-radius:50%;background:#fff7ec;display:grid;place-items:center}
+.tag{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:999px;background:#fff7ec;color:var(--red);font-size:13px;font-weight:600}
+</style>
+<header>
+<div class="wrap">
+<div style="flex:1">
+<h1>Comedor Doña Rosa</h1>
+<p>Comida casera · Lunes a sábado · 7:00 a 16:00</p>
+<span class="tag">Menú de muestra · restaurante ficticio</span>
+</div>
+<div class="logo" role="img" aria-label="Logo: plato con cuchara y tenedor">
+<svg width="70" height="70" viewBox="0 0 64 64" fill="none" stroke="#b8322a" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+<path d="M10 8v14a5 5 0 0 0 10 0V8M15 8v48"/>
+<path d="M50 56V8c-6 2-9 10-9 20h9"/>
+<circle cx="32" cy="36" r="10" fill="#f2b33d" stroke="#b8322a"/>
+<path d="M27 34c2-3 8-3 10 0" stroke="#7a3d12"/>
+</svg>
+</div>
+</div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px}
+nav a{flex:none;padding:10px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}
+</style>
+<nav aria-label="Secciones del menú"><div class="wrap" id="tabs"></div></nav>
+
+<style>
+main{padding:8px 0 24px}
+section{padding-top:22px;scroll-margin-top:64px}
+section h2{font-size:30px;margin-bottom:10px}
+.item{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+.item svg{width:84px;height:84px;border-radius:14px;display:block}
+.item b{display:block;font-weight:600}
+.item span{display:block;color:var(--mute);font-size:14px;line-height:1.4}
+.item i{display:inline-block;margin-top:4px;font-style:normal;font-size:12px;color:var(--leaf);font-weight:600}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.item .price{font-weight:600;color:var(--red);font-size:17px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1}
+.qty .add{background:var(--red);border-color:var(--red);color:#fff}
+.qty output{min-width:22px;text-align:center;font-weight:600}
+</style>
+<main class="wrap" id="menu"></main>
+
+<style>
+footer{background:var(--card);border-top:1px solid var(--line);padding:24px 0 34px;text-align:center}
+.wa{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;background:#1f9d55;color:#fff;text-decoration:none;font-weight:600}
+footer p{margin:12px 0 0;color:var(--mute);font-size:14px}
+footer strong{color:var(--ink)}
+</style>
+<footer>
+<div class="wrap">
+<a class="wa" href="https://wa.me/50241264595?text=Hola%2C%20vi%20el%20men%C3%BA%20de%20muestra%20y%20quiero%20uno%20para%20mi%20negocio">Quiero un menú así para mi negocio</a>
+<p>WhatsApp 4126-4595</p>
+<p>Menú de ejemplo creado por <strong>RokkuStudio</strong> · Páginas web y sistemas · Jutiapa</p>
+</div>
+</footer>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar button{width:100%;max-width:608px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 20px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:600;font-size:17px}
+.sheet{position:fixed;inset:0;z-index:9;background:rgba(20,10,6,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.panel{width:100%;max-width:640px;max-height:92vh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+.panel h3{font-size:28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line span{color:var(--mute);font-size:14px}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:600;padding:14px 0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;text-align:center}
+.seg input{position:absolute;opacity:0}
+.seg input:checked+span{color:var(--red);font-weight:600}
+.seg label:has(input:checked){border-color:var(--red)}
+.f{display:block;font-size:14px;font-weight:600;margin:10px 0 6px}
+.panel input[type=text],.panel textarea{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.err{color:var(--red);font-size:14px;margin:6px 0 0;min-height:20px}
+.go{width:100%;min-height:52px;margin-top:10px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:600;font-size:17px}
+.done{text-align:center;padding:16px 0}
+.done p{color:var(--mute)}
+.note{font-size:13px;color:var(--mute);text-align:center;margin-top:10px}
+</style>
+<div class="bar" id="bar"><button id="open" type="button"><span id="count">0 platillos</span><span>Ver pedido · <span id="sum">Q0</span></span></button></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="ttl">
+<div class="panel">
+<div class="top"><h3 id="ttl">Tu pedido</h3><button class="x" id="close" type="button" aria-label="Cerrar">×</button></div>
+<div id="cart"></div>
+<form id="form">
+<div class="tot"><span>Total</span><span id="total">Q0</span></div>
+<span class="f">¿Cómo lo quieres?</span>
+<div class="seg">
+<label><input type="radio" name="tipo" id="t1" value="Comer aquí" checked><span>Comer aquí</span></label>
+<label><input type="radio" name="tipo" id="t2" value="Para llevar"><span>Para llevar</span></label>
+<label><input type="radio" name="tipo" id="t3" value="A domicilio"><span>A domicilio</span></label>
+</div>
+<label class="f" for="nombre">Tu nombre</label>
+<input type="text" id="nombre" autocomplete="name" placeholder="Ej. María López">
+<label class="f" for="notas">Notas para la cocina (opcional)</label>
+<textarea id="notas" rows="2" placeholder="Ej. sin cebolla, mesa 4"></textarea>
+<p class="err" id="err" role="alert"></p>
+<button class="go" type="submit">Enviar pedido</button>
+<p class="note">Es una simulación: el pedido no se envía a ningún lado.</p>
+</form>
+<div class="done" id="done" hidden>
+<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#1f9d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>
+<h3 id="dt">¡Pedido enviado!</h3>
+<p id="dd"></p>
+<p>En un negocio real, este pedido le llegaría a la cocina o al WhatsApp del negocio.</p>
+<button class="go" id="again" type="button">Hacer otro pedido</button>
+</div>
+</div>
+</div>
+
+<script>
+{
+const P={egg:'<ellipse cx="0" cy="0" rx="11" ry="9" fill="#fff8e7"/><circle cx="1" cy="0" r="4.5" fill="#f5b21d"/>',
+bean:'<ellipse cx="0" cy="0" rx="12" ry="8" fill="#3b1f17"/>',
+plat:'<path d="M-13 3c4-9 22-9 26 0-6 3-20 3-26 0z" fill="#e9a23b"/>',
+cream:'<ellipse cx="0" cy="0" rx="8" ry="5" fill="#fbf4e2"/>',
+pan:'<circle cx="0" cy="0" r="12" fill="#d99a4e"/><circle cx="0" cy="0" r="8" fill="#e8b36a"/>',
+honey:'<path d="M-5-4c4 2 8 2 10 0" stroke="#b96a12" stroke-width="3" fill="none"/>',
+sauce:'<ellipse cx="0" cy="0" rx="19" ry="14" fill="#c0392b"/>',
+chick:'<ellipse cx="0" cy="0" rx="12" ry="9" fill="#c98b3e"/>',
+rice:'<ellipse cx="0" cy="0" rx="11" ry="8" fill="#f4efe2"/>',
+salad:'<ellipse cx="0" cy="0" rx="10" ry="7" fill="#6cb04c"/><circle cx="3" cy="-1" r="3" fill="#e2493b"/>',
+beef:'<ellipse cx="0" cy="0" rx="12" ry="8" fill="#7a3d22"/>',
+potato:'<circle cx="0" cy="0" r="5" fill="#e8c26a"/>',
+veg:'<circle cx="0" cy="0" r="4" fill="#e67e22"/>',
+broth:'<circle cx="0" cy="0" r="19" fill="#c98a3c"/>',
+lime:'<circle cx="0" cy="0" r="5" fill="#9bcf53"/>',
+oat:'<circle cx="0" cy="0" r="19" fill="#ead9b8"/>',
+cin:'<path d="M-6 0h12" stroke="#8a4b1d" stroke-width="3"/>',
+flan:'<path d="M-12 8h24l-4-16h-16z" fill="#f2c14e"/><path d="M-8-8h16l-1-4h-14z" fill="#8a4b1d"/>',
+rell:'<ellipse cx="0" cy="0" rx="8" ry="5" fill="#3d1d12"/>',
+mole:'<ellipse cx="0" cy="0" rx="18" ry="12" fill="#5a2a16"/>',
+seed:'<circle cx="0" cy="0" r="1.6" fill="#f4e4c1"/>'};
+const plate=(bg,parts)=>`<svg viewBox="-42 -42 84 84" aria-hidden="true"><rect x="-42" y="-42" width="84" height="84" fill="${bg}"/><circle r="31" fill="#f6efe3"/><circle r="25" fill="#fffaf1"/>${parts.map(([k,x,y])=>`<g transform="translate(${x} ${y})">${P[k]}</g>`).join("")}</svg>`;
+const glass=(bg,c)=>`<svg viewBox="-42 -42 84 84" aria-hidden="true"><rect x="-42" y="-42" width="84" height="84" fill="${bg}"/><path d="M-14-26h28l-4 52h-20z" fill="#eef6f7" opacity=".9"/><path d="M-12.5-14h25l-3 38h-19z" fill="${c}"/><path d="M6-34l-4 30" stroke="#e12885" stroke-width="3"/></svg>`;
+const cup=(bg)=>`<svg viewBox="-42 -42 84 84" aria-hidden="true"><rect x="-42" y="-42" width="84" height="84" fill="${bg}"/><path d="M-18-10h32v14a16 16 0 0 1-32 0z" fill="#b8572a"/><path d="M14-4c10 0 10 12 0 12" stroke="#b8572a" stroke-width="4" fill="none"/><ellipse cx="-2" cy="-10" rx="16" ry="4" fill="#4a2512"/><path d="M-8-22c-3-4 3-6 0-10M2-22c-3-4 3-6 0-10" stroke="#c9ad97" stroke-width="2" fill="none"/></svg>`;
+const bottle=(bg)=>`<svg viewBox="-42 -42 84 84" aria-hidden="true"><rect x="-42" y="-42" width="84" height="84" fill="${bg}"/><path d="M-6-32h12v8l6 8v44h-24v-44l6-8z" fill="#cfe9f5"/><rect x="-6" y="-36" width="12" height="6" rx="2" fill="#2f7fb5"/><rect x="-12" y="0" width="24" height="12" fill="#2f7fb5"/></svg>`;
+const Y="#f3e3c4",G="#dfe9d0",R="#f2d4cc",B="#d9e8ef",S="#ead7e8";
+const data=[
+ {id:"desayunos",t:"Desayunos",items:[
+  ["Desayuno típico","Huevos al gusto, frijoles, plátanos fritos, crema y tortillas",30,"Más pedido",plate(Y,[["egg",-8,-8],["bean",10,-6],["plat",-2,12],["cream",14,10]])],
+  ["Panqueques","Tres panqueques con miel y mantequilla",25,"",plate(Y,[["pan",-6,4],["pan",4,-4],["honey",2,-6]])],
+  ["Huevos rancheros","Con salsa de tomate, frijoles y pan",28,"",plate(R,[["sauce",0,0],["egg",-6,-4],["egg",8,5]])],
+  ["Mosh","Avena con leche y canela",12,"",plate(Y,[["oat",0,0],["cin",-4,-4],["cin",6,6]])]]},
+ {id:"almuerzos",t:"Almuerzos",items:[
+  ["Pepián de pollo","Con arroz, güisquil y tortillas",45,"Especial del día",plate(R,[["sauce",-4,2],["chick",-4,0],["rice",14,-10],["veg",14,10]])],
+  ["Pollo asado","Con ensalada, arroz y tortillas",40,"",plate(G,[["chick",-6,-4],["rice",10,8],["salad",10,-10]])],
+  ["Carne guisada","En salsa de tomate con papas",42,"",plate(R,[["sauce",0,0],["beef",-4,-2],["potato",10,6],["potato",-10,8]])],
+  ["Hilachas","Carne deshebrada con verduras",40,"",plate(R,[["sauce",-2,0],["beef",-4,0],["veg",8,-6],["veg",10,6],["rice",-10,-14]])],
+  ["Caldo de res","Con verduras, arroz y limón",38,"",plate(Y,[["broth",0,0],["beef",-4,-2],["veg",8,6],["veg",-8,8],["lime",12,-10]])]]},
+ {id:"bebidas",t:"Bebidas",items:[
+  ["Licuado","Banano, fresa o papaya, en leche o agua",15,"",glass(S,"#f19bb8")],
+  ["Refresco natural","Rosa de Jamaica, horchata o tamarindo",10,"",glass(R,"#a8233b")],
+  ["Café de olla","Con canela",8,"",cup(Y)],
+  ["Agua pura","Botella de 600 ml",6,"",bottle(B)]]},
+ {id:"postres",t:"Postres",items:[
+  ["Rellenitos de plátano","Con frijol dulce y azúcar",12,"",plate(Y,[["plat",-6,-4],["plat",6,8],["rell",-6,-6]])],
+  ["Plátanos en mole","Con ajonjolí",15,"",plate(Y,[["mole",0,0],["plat",-4,-2],["seed",-6,6],["seed",4,-6],["seed",8,4]])],
+  ["Flan de la casa","Con caramelo",14,"",plate(Y,[["flan",0,0]])]]}
+];
+const items=data.flatMap(s=>s.items.map(([n,d,p,b,img],i)=>({id:`${s.id}-${i}`,n,d,p,b,img})));
+const byId=Object.fromEntries(items.map(x=>[x.id,x]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let cart={};
+try{cart=JSON.parse(sessionStorage.getItem("dr-cart")||"{}")||{}}catch(e){cart={}}
+for(const k in cart)if(!byId[k])delete cart[k];
+$("tabs").innerHTML=data.map(s=>`<a href="#${s.id}">${esc(s.t)}</a>`).join("");
+$("menu").innerHTML=data.map(s=>`<section id="${s.id}"><h2>${esc(s.t)}</h2>${s.items.map((_,i)=>{const x=byId[`${s.id}-${i}`];return `<div class="item">${x.img}<div><b>${esc(x.n)}</b><span>${esc(x.d)}</span>${x.b?`<i>${esc(x.b)}</i>`:""}<div class="row"><strong class="price">Q${x.p}</strong><div class="qty"><button type="button" data-a="-" data-id="${x.id}" aria-label="Quitar ${esc(x.n)}">−</button><output id="q-${x.id}">0</output><button type="button" class="add" data-a="+" data-id="${x.id}" aria-label="Agregar ${esc(x.n)}">+</button></div></div></div></div>`}).join("")}</section>`).join("");
+const q=x=>cart[x]||0;
+function render(){
+ let n=0,t=0;
+ for(const x of items){const k=q(x.id);n+=k;t+=k*x.p;const o=$("q-"+x.id);if(o)o.textContent=k}
+ $("count").textContent=n===1?"1 platillo":`${n} platillos`;
+ $("sum").textContent="Q"+t;$("total").textContent="Q"+t;
+ $("bar").classList.toggle("on",n>0);
+ const lines=items.filter(x=>q(x.id));
+ $("cart").innerHTML=lines.length?lines.map(x=>`<div class="line"><b>${esc(x.n)}</b><b>Q${q(x.id)*x.p}</b><span>${q(x.id)} × Q${x.p}</span><div class="qty"><button type="button" data-a="-" data-id="${x.id}" aria-label="Quitar ${esc(x.n)}">−</button><button type="button" class="add" data-a="+" data-id="${x.id}" aria-label="Agregar ${esc(x.n)}">+</button></div></div>`).join(""):`<p style="color:var(--mute)">Tu pedido está vacío.</p>`;
+ try{sessionStorage.setItem("dr-cart",JSON.stringify(cart))}catch(e){}
+ return{n,t};
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button[data-a]");if(!b)return;
+ const id=b.dataset.id;cart[id]=Math.max(0,q(id)+(b.dataset.a==="+"?1:-1));if(!cart[id])delete cart[id];render();
+});
+const open=()=>{$("form").hidden=false;$("done").hidden=true;$("err").textContent="";$("sheet").classList.add("on");$("close").focus()};
+const close=()=>{$("sheet").classList.remove("on");$("open").focus()};
+$("open").addEventListener("click",open);
+$("close").addEventListener("click",close);
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))close()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sheet").classList.contains("on"))close()});
+$("nombre").addEventListener("input",()=>$("err").textContent="");
+$("form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const {n,t}=render();
+ if(!n){$("err").textContent="Agrega al menos un platillo.";return}
+ const nombre=$("nombre").value.trim();
+ if(!nombre){$("err").textContent="Escribe tu nombre para el pedido.";$("nombre").focus();return}
+ const tipo=document.querySelector("input[name=tipo]:checked").value;
+ const num=100+Math.floor(Math.random()*900);
+ $("dt").textContent=`¡Pedido #${num} enviado!`;
+ $("dd").textContent=`${nombre}, recibimos ${n===1?"1 platillo":n+" platillos"} (${tipo.toLowerCase()}). Total: Q${t}.`;
+ $("form").hidden=true;$("done").hidden=false;
+});
+$("again").addEventListener("click",()=>{cart={};$("nombre").value="";$("notas").value="";$("t1").checked=true;render();close()});
+render();
+if(location.hash){const el=$(location.hash.slice(1));el&&el.scrollIntoView()}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
