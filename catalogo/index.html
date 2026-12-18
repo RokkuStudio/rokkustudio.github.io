@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de muestra · Ferretería Don Beto</title>
+<meta name="claude:search" content="Catálogo digital de muestra para una ferretería ficticia de Guatemala. Se buscan productos por nombre o categoría, se agregan al pedido con botones de más y menos, y al final se arma un mensaje de pedido para WhatsApp con el total en quetzales, de forma simulada. Ejemplo de tienda en línea o catálogo con pedidos por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f2,#16181a);--card:light-dark(#ffffff,#222528);--ink:light-dark(#1b1e21,#eef0f1);--mute:light-dark(#5d656c,#a9b1b8);--yel:#f5b400;--dk:#1b1e21;--line:light-dark(#dfe2e0,#33373b);--wa:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:800}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--dk);color:#fff;padding:26px 0 22px;border-bottom:6px solid var(--yel)}
+header .wrap{display:flex;align-items:center;gap:14px}
+.badge{flex:none;width:64px;height:64px;border-radius:14px;background:var(--yel);display:grid;place-items:center}
+header h1{font-size:34px}
+header p{margin:6px 0 0;color:#c9ced3;font-size:15px}
+.tag{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;background:#2c3136;color:var(--yel);font-size:12px;font-weight:700}
+</style>
+<header>
+<div class="wrap">
+<div class="badge" role="img" aria-label="Logo: martillo y llave">
+<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#1b1e21" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40l16-16"/><path d="M20 12h10l6 6-4 4-6-6h-6z"/><path d="M40 40l-9-9m0 0a5 5 0 1 1 3-3"/></svg>
+</div>
+<div>
+<h1>Ferretería Don Beto</h1>
+<p>Herramientas, pintura, electricidad y plomería · Lun a sáb 7:00 a 18:00</p>
+<span class="tag">Catálogo de muestra · negocio ficticio</span>
+</div>
+</div>
+</header>
+
+<style>
+.tools{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.search{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px}
+.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--dk);color:var(--yel);border-color:var(--dk)}
+</style>
+<div class="tools"><div class="wrap">
+<label for="q" style="position:absolute;left:-9999px">Buscar producto</label>
+<input class="search" id="q" type="search" placeholder="Buscar: martillo, pintura, foco…" autocomplete="off">
+<div class="chips" id="chips"></div>
+</div></div>
+
+<style>
+main{padding:16px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.p{display:flex;flex-direction:column;border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.p svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.p .in{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.p b{font-size:15px;line-height:1.25}
+.p small{color:var(--mute);font-size:13px}
+.p .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;margin-top:auto;padding-top:6px}
+.p .row strong{flex:1 0 100%}
+.p .qty{flex:1;justify-content:space-between}
+.p strong{font-size:17px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;line-height:1}
+.qty .add{background:var(--yel);border-color:var(--yel);color:var(--dk);font-weight:800}
+.qty output{min-width:18px;text-align:center;font-weight:700}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+</style>
+<main class="wrap"><div class="grid" id="grid"></div><p class="empty" id="empty" hidden>No encontramos ese producto.</p></main>
+
+<style>
+footer{background:var(--card);border-top:1px solid var(--line);padding:24px 0 34px;text-align:center}
+.wa{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700}
+footer p{margin:12px 0 0;color:var(--mute);font-size:14px}
+footer strong{color:var(--ink)}
+</style>
+<footer><div class="wrap">
+<a class="wa" href="https://wa.me/50241264595?text=Hola%2C%20vi%20el%20cat%C3%A1logo%20de%20muestra%20y%20quiero%20uno%20para%20mi%20negocio">Quiero un catálogo así para mi negocio</a>
+<p>WhatsApp 4126-4595</p>
+<p>Catálogo de ejemplo creado por <strong>RokkuStudio</strong> · Páginas web y sistemas · Jutiapa</p>
+</div></footer>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar button{width:100%;max-width:868px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 20px;border:0;border-radius:14px;background:var(--dk);color:#fff;font-weight:700;font-size:17px}
+.bar button span:last-child{color:var(--yel)}
+.sheet{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.panel{width:100%;max-width:640px;max-height:92vh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+.panel h3{font-size:26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line span{color:var(--mute);font-size:14px}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:800;padding:14px 0}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 10px}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){border-color:var(--dk);box-shadow:inset 0 0 0 2px var(--yel);font-weight:700}
+.f{display:block;font-size:14px;font-weight:700;margin:10px 0 6px}
+.panel input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.err{color:#c0392b;font-size:14px;margin:6px 0 0;min-height:20px}
+.go{width:100%;min-height:52px;margin-top:8px;border:0;border-radius:14px;background:var(--wa);color:#fff;font-weight:700;font-size:17px}
+.note{font-size:13px;color:var(--mute);text-align:center;margin-top:10px}
+.chat{background:#e5ddd5;border-radius:16px;padding:16px;margin:10px 0}
+.msg{background:#dcf8c6;color:#1b1e21;border-radius:12px 12px 2px 12px;padding:12px 14px;margin-left:auto;max-width:92%;white-space:pre-wrap;font-size:14px;line-height:1.45}
+.ok{color:var(--mute);text-align:center}
+</style>
+<div class="bar" id="bar"><button id="open" type="button"><span id="count">0 productos</span><span>Ver pedido · <span id="sum">Q0.00</span></span></button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="ttl"><div class="panel">
+<div class="top"><h3 id="ttl">Tu pedido</h3><button class="x" id="close" type="button" aria-label="Cerrar">×</button></div>
+<div id="step1">
+<div id="cart"></div>
+<div class="tot"><span>Total</span><span id="total">Q0.00</span></div>
+<form id="form">
+<span class="f">Entrega</span>
+<div class="seg">
+<label><input type="radio" name="ent" id="e1" value="Paso a recoger" checked><span>Paso a recoger</span></label>
+<label><input type="radio" name="ent" id="e2" value="A domicilio"><span>A domicilio</span></label>
+</div>
+<label class="f" for="nombre">Tu nombre</label>
+<input type="text" id="nombre" autocomplete="name" placeholder="Ej. Carlos Pérez">
+<div id="dirbox" hidden><label class="f" for="dir">Dirección</label><input type="text" id="dir" autocomplete="street-address" placeholder="Ej. Barrio El Centro, 3a calle"></div>
+<p class="err" id="err" role="alert"></p>
+<button class="go" type="submit">Enviar pedido por WhatsApp</button>
+<p class="note">Es una simulación: el pedido no se envía a ningún lado.</p>
+</form>
+</div>
+<div id="step2" hidden>
+<p class="ok">Así le llegaría tu pedido a la ferretería por WhatsApp:</p>
+<div class="chat"><div class="msg" id="msg"></div></div>
+<button class="go" id="again" type="button" style="background:var(--dk)">Hacer otro pedido</button>
+</div>
+</div></div>
+
+<script>
+{
+const ic={
+hammer:'<path d="M28 74l30-30" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/><path d="M46 26h22l10 10-8 8-10-10H46z" fill="#5d656c"/>',
+drill:'<rect x="24" y="30" width="44" height="22" rx="6" fill="#f5b400"/><rect x="68" y="37" width="18" height="8" fill="#9aa3ab"/><path d="M36 52l-4 24h16l-2-24z" fill="#1b1e21"/>',
+screw:'<path d="M50 20l14 8v8H36v-8z" fill="#9aa3ab"/><path d="M42 36h16l-8 44z" fill="#c3c9ce"/><path d="M42 46l16 4M43 56l14 4M45 66l10 3" stroke="#7d868d" stroke-width="2"/>',
+tape:'<rect x="24" y="28" width="44" height="40" rx="12" fill="#f5b400"/><circle cx="46" cy="48" r="9" fill="#1b1e21"/><rect x="66" y="58" width="22" height="8" fill="#e8e8e0"/>',
+paint:'<path d="M28 34h44v40a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6z" fill="#cfd5d9"/><rect x="28" y="44" width="44" height="22" fill="#2f86c9"/><path d="M28 34c0-8 44-8 44 0" stroke="#7d868d" stroke-width="3" fill="none"/>',
+brush:'<rect x="44" y="14" width="12" height="34" rx="4" fill="#8a5a2b"/><rect x="38" y="46" width="24" height="10" fill="#9aa3ab"/><path d="M38 56h24v18H38z" fill="#2f86c9"/>',
+roller:'<rect x="26" y="24" width="46" height="16" rx="8" fill="#e85d3a"/><path d="M72 32h8v18H50v26" stroke="#5d656c" stroke-width="5" fill="none"/>',
+bulb:'<circle cx="50" cy="40" r="18" fill="#ffe27a"/><rect x="42" y="56" width="16" height="14" rx="2" fill="#9aa3ab"/><path d="M44 62h12M44 66h12" stroke="#7d868d" stroke-width="2"/>',
+cable:'<circle cx="50" cy="48" r="22" fill="none" stroke="#1b1e21" stroke-width="7"/><circle cx="50" cy="48" r="12" fill="none" stroke="#e85d3a" stroke-width="5"/>',
+plug:'<rect x="34" y="26" width="32" height="44" rx="6" fill="#f2f2ee" stroke="#cfd5d9" stroke-width="2"/><rect x="42" y="38" width="5" height="10" rx="1" fill="#1b1e21"/><rect x="53" y="38" width="5" height="10" rx="1" fill="#1b1e21"/>',
+pipe:'<rect x="18" y="40" width="64" height="16" rx="3" fill="#e8e8e0" stroke="#cfd5d9" stroke-width="2"/><rect x="18" y="38" width="10" height="20" fill="#cfd5d9"/>',
+tap:'<path d="M30 40h30v-8h10v20H40v10H30z" fill="#9aa3ab"/><path d="M50 26h14" stroke="#5d656c" stroke-width="6" stroke-linecap="round"/><path d="M35 66c0 6 0 10 0 12" stroke="#2f86c9" stroke-width="4" stroke-linecap="round"/>',
+glue:'<path d="M38 30h24v44H38z" fill="#2f86c9"/><path d="M44 18h12l2 12H42z" fill="#e85d3a"/><rect x="40" y="44" width="20" height="12" fill="#fff"/>'};
+const tile=(k,bg)=>`<svg viewBox="0 0 100 75" aria-hidden="true"><rect width="100" height="75" fill="${bg}"/><g transform="translate(0 -12)">${ic[k]}</g></svg>`;
+const cats=["Todo","Herramientas","Pintura","Electricidad","Plomería"];
+const prods=[
+["Martillo de uña 16 oz","Herramientas",65,"hammer","#fff4d1","Mango de madera"],
+["Taladro 1/2\" 550 W","Herramientas",385,"drill","#fff4d1","Con estuche"],
+["Tornillos para madera (100 u.)","Herramientas",28,"screw","#eef1f2","1 1/2 pulgadas"],
+["Cinta métrica 5 m","Herramientas",35,"tape","#fff4d1","Con freno"],
+["Pintura látex galón","Pintura",185,"paint","#e3eef8","Varios colores"],
+["Brocha 3 pulgadas","Pintura",22,"brush","#e3eef8","Cerda sintética"],
+["Rodillo 9 pulgadas","Pintura",45,"roller","#fbe6df","Con bandeja"],
+["Foco LED 12 W","Electricidad",18,"bulb","#fff7d6","Luz blanca"],
+["Cable eléctrico #12 (metro)","Electricidad",9.5,"cable","#fbe6df","Precio por metro"],
+["Tomacorriente doble","Electricidad",24,"plug","#eef1f2","Con tapa"],
+["Tubo PVC 1/2\" (6 m)","Plomería",32,"pipe","#eef1f2","Presión 315 PSI"],
+["Llave de chorro","Plomería",55,"tap","#e3eef8","Metálica"],
+["Pegamento para PVC","Plomería",30,"glue","#e3eef8","1/4 de galón"]
+].map(([n,c,p,k,bg,d],i)=>({id:"p"+i,n,c,p,k,bg,d}));
+const byId=Object.fromEntries(prods.map(x=>[x.id,x]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const Q=n=>"Q"+n.toFixed(2);
+let cat="Todo",cart={};
+try{cart=JSON.parse(sessionStorage.getItem("db-cart")||"{}")||{}}catch(e){cart={}}
+for(const k in cart)if(!byId[k])delete cart[k];
+const q=id=>cart[id]||0;
+$("chips").innerHTML=cats.map(c=>`<button type="button" data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");
+$("grid").innerHTML=prods.map(x=>`<div class="p" data-id="${x.id}">${tile(x.k,x.bg)}<div class="in"><b>${esc(x.n)}</b><small>${esc(x.d)}</small><div class="row"><strong>${Q(x.p)}</strong><div class="qty"><button type="button" data-a="-" data-id="${x.id}" aria-label="Quitar ${esc(x.n)}">−</button><output id="q-${x.id}">0</output><button type="button" class="add" data-a="+" data-id="${x.id}" aria-label="Agregar ${esc(x.n)}">+</button></div></div></div></div>`).join("");
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function filter(){
+ const t=norm($("q").value.trim());let shown=0;
+ for(const x of prods){const ok=(cat==="Todo"||x.c===cat)&&(!t||norm(x.n+" "+x.c+" "+x.d).includes(t));document.querySelector(`.p[data-id="${x.id}"]`).hidden=!ok;if(ok)shown++}
+ $("empty").hidden=shown>0;
+ for(const b of $("chips").children)b.setAttribute("aria-pressed",b.dataset.cat===cat);
+}
+function render(){
+ let n=0,t=0;
+ for(const x of prods){const k=q(x.id);n+=k;t+=k*x.p;$("q-"+x.id).textContent=k}
+ $("count").textContent=n===1?"1 producto":`${n} productos`;
+ $("sum").textContent=Q(t);$("total").textContent=Q(t);
+ $("bar").classList.toggle("on",n>0);
+ const lines=prods.filter(x=>q(x.id));
+ $("cart").innerHTML=lines.length?lines.map(x=>`<div class="line"><b>${esc(x.n)}</b><b>${Q(q(x.id)*x.p)}</b><span>${q(x.id)} × ${Q(x.p)}</span><div class="qty"><button type="button" data-a="-" data-id="${x.id}" aria-label="Quitar ${esc(x.n)}">−</button><button type="button" class="add" data-a="+" data-id="${x.id}" aria-label="Agregar ${esc(x.n)}">+</button></div></div>`).join(""):`<p style="color:var(--mute)">Tu pedido está vacío.</p>`;
+ try{sessionStorage.setItem("db-cart",JSON.stringify(cart))}catch(e){}
+ return{n,t,lines};
+}
+document.addEventListener("click",e=>{
+ const c=e.target.closest("button[data-cat]");if(c){cat=c.dataset.cat;filter();return}
+ const b=e.target.closest("button[data-a]");if(!b)return;
+ const id=b.dataset.id;cart[id]=Math.max(0,q(id)+(b.dataset.a==="+"?1:-1));if(!cart[id])delete cart[id];render();
+});
+$("q").addEventListener("input",filter);
+const showDir=()=>{$("dirbox").hidden=!$("e2").checked};
+$("e1").addEventListener("change",showDir);$("e2").addEventListener("change",showDir);
+const open=()=>{$("step1").hidden=false;$("step2").hidden=true;$("err").textContent="";$("sheet").classList.add("on");$("close").focus()};
+const close=()=>{$("sheet").classList.remove("on");$("open").focus()};
+$("open").addEventListener("click",open);$("close").addEventListener("click",close);
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))close()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sheet").classList.contains("on"))close()});
+for(const id of["nombre","dir"])$(id).addEventListener("input",()=>$("err").textContent="");
+$("form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const {n,t,lines}=render();
+ if(!n){$("err").textContent="Agrega al menos un producto.";return}
+ const nombre=$("nombre").value.trim(),dom=$("e2").checked,dir=$("dir").value.trim();
+ if(!nombre){$("err").textContent="Escribe tu nombre.";$("nombre").focus();return}
+ if(dom&&!dir){$("err").textContent="Escribe la dirección de entrega.";$("dir").focus();return}
+ $("msg").textContent=`Hola, Ferretería Don Beto. Quiero hacer este pedido:\n\n${lines.map(x=>`• ${q(x.id)} × ${x.n} — ${Q(q(x.id)*x.p)}`).join("\n")}\n\nTotal: ${Q(t)}\nEntrega: ${dom?"A domicilio — "+dir:"Paso a recoger"}\nNombre: ${nombre}`;
+ $("step1").hidden=true;$("step2").hidden=false;
+});
+$("again").addEventListener("click",()=>{cart={};$("nombre").value="";$("dir").value="";$("e1").checked=true;showDir();render();close()});
+filter();render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
